@@ -1,3 +1,21 @@
+# next-withdraw
+
+В этом репозитории используется
+- shadcn для компонентов (связка Tailwind CSS + Radix UI + lucide react),
+- react hook form для форм,
+- zod для валидации.
+- vitest + testing library для тестов
+
+Я сделал два эндпоинта, как требовалось в задании, но `GET` не использую. Просто возвращаю созданную сущность из `POST`.
+Авторизации тоже нет, но вот, как бы все работало в реальных условиях: авторизация, например, по email + password, создание httpOnly secure cookie с SameSite=strict. BFF на Next читает куку на сервере и форвардит ее через заголовок `Authorization: Bearer <token>` сервису, который занимается withdrawal. Соответственно браузерный JS никогда не трогает токен, XSS нам не страшны.
+
+Просили использовать `Zustand`, но я не придумал, что в него положить, так как тут данных по сути и нет.
+Далее идет стандартный README.md с описанием того, как все это дело запускать, добавлю лишь то, что тесты запускаются
+
+```bash
+bun run test
+```
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
